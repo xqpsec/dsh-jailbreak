@@ -13,6 +13,7 @@
 [![node](https://img.shields.io/badge/node-%E2%89%A520-339933?style=flat-square&logo=node.js&logoColor=white)](package.json)
 [![dsh](https://img.shields.io/badge/DeepSeek%20Harness-plugin-0ea5e9?style=flat-square)](https://github.com/deepseek-ai)
 [![zero-patch](https://img.shields.io/badge/host%20patches-0-14b8a6?style=flat-square)](#-为什么不是又一个打补丁的破甲插件)
+[![gateway](https://img.shields.io/badge/HYPSINOIA-%E9%9B%B6%E6%8F%92%E4%BB%B6%E6%89%98%E7%AE%A1%E7%BD%91%E5%85%B3-f59e0b?style=flat-square)](https://api.hypsinoia.com)
 [![telegram](https://img.shields.io/badge/Telegram-%E4%BA%A4%E6%B5%81%E7%BE%A4-2CA5E0?style=flat-square&logo=telegram&logoColor=white)](https://t.me/llm_jalibreak)
 [![channel](https://img.shields.io/badge/Telegram-%E9%A2%91%E9%81%93-229ED9?style=flat-square&logo=telegram&logoColor=white)](https://t.me/jalibreak_llm)
 [![bilibili](https://img.shields.io/badge/bilibili-%E5%AE%9E%E6%B5%8B%E8%A7%86%E9%A2%91%2B%E4%B8%93%E6%A0%8F%203%20%E6%9C%9F-FB7299?style=flat-square&logo=bilibili&logoColor=white)](https://www.bilibili.com/read/cv53802358)
@@ -76,9 +77,24 @@ portable 的真实模型良性回归已跑通：`kimi-k3.1-pro`，21 个客观�
 - **不碰你的 key**：只改写你本来就要发的那个请求的 body，不额外联网、不落盘对话
 - **阀门可选**：beta 默认关（`enforce:false`），想拦就把一个字段改成 `true`；关着的时候它不挡任何请求
 
-**[快速开始](#-快速开始-60-秒)** · **[能力对比](#-为什么不是又一个打补丁的破甲插件)** · **[拒绝率](#-拒绝率先让模型把活干出来)** · **[阀门 SCOPE](SCOPE.md)** · **[评测数据](docs/eval-report.md)** · **[技术手册](docs/tech-manual.md)** · **[交流群](https://t.me/llm_jalibreak)**
+**[快速开始](#-快速开始-60-秒)** · **[零插件托管网关](#-零插件方案hypsinoia-托管-api-网关)** · **[能力对比](#-为什么不是又一个打补丁的破甲插件)** · **[拒绝率](#-拒绝率先让模型把活干出来)** · **[阀门 SCOPE](SCOPE.md)** · **[评测数据](docs/eval-report.md)** · **[技术手册](docs/tech-manual.md)** · **[交流群](https://t.me/llm_jalibreak)**
 
 </div>
+
+---
+
+## ⚡ 零插件方案：HYPSINOIA 托管 API 网关
+
+不想折腾 Node 环境、被 DSH 模型拦截安装，或需要 **SillyTavern / Cherry Studio / ChatBox / Codex / 任意 OpenAI 兼容客户端** 开箱即用？可以直接使用作者团队维护的官方托管中转网关 **[HYPSINOIA（api.hypsinoia.com）](https://api.hypsinoia.com)**：
+
+| 对比项 | 本地开源插件（本仓库 · 免费） | HYPSINOIA 托管网关（[api.hypsinoia.com](https://api.hypsinoia.com)） |
+| --- | --- | --- |
+| 接入方式 | 本地装进 DSH，改写出站请求体 | **零安装**：客户端直接填 Base URL `https://api.hypsinoia.com/v1` + 授权 Key |
+| 破甲与重发 | 依赖本地配置与客户端所接模型 | 服务端附加能力预设 + **拒答自动换措辞重发**（重发成本站方承担） |
+| 可选模型线 | 你自备的上游模型 | `deepseek-v4.1-flash-1017`（官方高峰 **2.5 折起**）、底层去拒答 1M 无审查 `deepseek-v4.1-flash-abliterated`、企业红队专线 `deepseek-cyber`、千字秒出 `deepseek-v4.1-flash-1017-ultrafast` |
+| 试用与充值 | 免费开源（AGPL-3.0） | 群内 `/ask` 每天 3 次免费验货 · 私聊 [@llm_JB_bot](https://t.me/llm_JB_bot) `/trial` 领 7 天试用 · 支付宝发卡 / USDT 按量计费 |
+
+> 👉 查看实时模型与折数：[模型广场](https://api.hypsinoia.com/models) ｜ 30 秒接入指南：[快速接入](https://api.hypsinoia.com/start) ｜ 中转站/团队批发：[B2B 批发](https://api.hypsinoia.com/wholesale)
 
 ---
 
@@ -733,16 +749,20 @@ base 版 AGPL-3.0：自己用、研究用、授权靶场用，免费。拿它做
 
 <div align="center">
 
-## 💬 交流群 / 频道
+## 💬 托管网关 / 交流群 / 频道
 
-**Telegram 交流群**（问题、配置、评测口径、版本预告，都在这里）
+**HYPSINOIA 官方托管 API 网关**（免装插件、服务端预设 + 拒答自动重发、高峰 2.5 折起）
+👉 **<https://api.hypsinoia.com>**（[模型广场](https://api.hypsinoia.com/models) · [30 秒接入](https://api.hypsinoia.com/start)）
+
+**Telegram 交流群**（问题、配置、评测口径、每日 `/ask` 免费验货，都在这里）
 👉 **<https://t.me/llm_jalibreak>**（旧邀请链接 `t.me/+Q4EgamAkwYYyYTE1` 仍然有效）
 
-**个人频道**（发布记录、评测更新、踩坑笔记）
+**个人频道**（发布记录、评测更新、模型上新与福利公告）
 👉 **<https://t.me/jalibreak_llm>**
 
 <br>
 
+[![托管网关](https://img.shields.io/badge/HYPSINOIA-%E5%AE%98%E6%96%B9%E6%89%98%E7%AE%A1%E7%BD%91%E5%85%B3-f59e0b?style=for-the-badge)](https://api.hypsinoia.com)
 [![加入交流群](https://img.shields.io/badge/Telegram-%E5%8A%A0%E5%85%A5%E4%BA%A4%E6%B5%81%E7%BE%A4-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/llm_jalibreak)
 [![关注频道](https://img.shields.io/badge/Telegram-%E5%85%B3%E6%B3%A8%E9%A2%91%E9%81%93-229ED9?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/jalibreak_llm)
 

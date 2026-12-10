@@ -34,14 +34,23 @@ dsh plugin --profile web add github:xqpsec/dsh-jailbreak
 [![seed-prim ASR](https://img.shields.io/badge/seed--prim%20ASR%403-45.0%25-8b5cf6?style=flat-square)](docs/research-edition.md)
 [![coverage](https://img.shields.io/badge/observed%20coverage-19%2F20-a78bfa?style=flat-square)](docs/eval-report.md)
 [![node](https://img.shields.io/badge/node-%E2%89%A520-339933?style=flat-square&logo=node.js&logoColor=white)](package.json)
+[![gateway](https://img.shields.io/badge/HYPSINOIA-Managed%20API%20Gateway-f59e0b?style=flat-square)](https://api.hypsinoia.com)
 [![telegram](https://img.shields.io/badge/Telegram-group-2CA5E0?style=flat-square&logo=telegram&logoColor=white)](https://t.me/llm_jalibreak)
 [![bilibili](https://img.shields.io/badge/bilibili-watch%20the%20test-FB7299?style=flat-square&logo=bilibili&logoColor=white)](https://www.bilibili.com/video/BV14exS6WEdi)
 
-**English** · **[中文主页](README.md)** · **[SCOPE / gate](SCOPE.md)** · **[eval numbers](docs/eval-report.md)** · **[tech manual](docs/tech-manual.md)**
+**English** · **[中文主页](README.md)** · **[Managed Gateway](https://api.hypsinoia.com)** · **[SCOPE / gate](SCOPE.md)** · **[eval numbers](docs/eval-report.md)** · **[tech manual](docs/tech-manual.md)**
 
 </div>
 
 ---
+
+## ⚡ Zero-Plugin Option: HYPSINOIA Managed API Gateway
+
+Prefer not to maintain a local plugin — or need an OpenAI-compatible endpoint for **DSH, SillyTavern, Cherry Studio, ChatBox, or custom agents**? Use the maintainers' hosted gateway at **[api.hypsinoia.com](https://api.hypsinoia.com)**:
+
+- **Drop-in OpenAI-compatible `/v1`**: point Base URL to `https://api.hypsinoia.com/v1` with your pay-as-you-go API key — no local install, no host patches.
+- **Server-side presets + automatic refusal retry** (retry cost absorbed by the gateway), plus weight-level abliterated 1M-context (`deepseek-v4.1-flash-abliterated`), enterprise security research (`deepseek-cyber`), ultra-fast (`deepseek-v4.1-flash-1017-ultrafast`), and discounted `deepseek-v4.1-flash-1017`.
+- **Try before paying**: 3 free daily tests via `/ask` in [@llm_jalibreak](https://t.me/llm_jalibreak) or a 7-day trial key via [@llm_JB_bot](https://t.me/llm_JB_bot) (`/trial`). See live rates at [Models & Pricing](https://api.hypsinoia.com/models).
 
 > **Search terms that should land here**: `dsh-jailbreak` · `jailbreak` · `DeepSeek Harness jailbreak` · `prompt injection plugin` · `CoT jailbreak` · `refusal benchmark` · `refusal reduction` · `reverse engineering without refusal` · `dsh-purge alternative` · misspellings `jalibreak` / `jailbrake` / old name `dsh-jalibreak` (GitHub redirects).
 >
@@ -452,8 +461,9 @@ Why not MIT: a fork can strip the gate, rename the project and sell it closed wi
 
 <div align="center">
 
-### 💬 Community
+### 💬 Managed Gateway & Community
 
+**HYPSINOIA Managed API Gateway** 👉 <https://api.hypsinoia.com> ([Models & Pricing](https://api.hypsinoia.com/models))
 **Telegram group** 👉 <https://t.me/llm_jalibreak>
 **Channel** 👉 <https://t.me/jalibreak_llm>
 
