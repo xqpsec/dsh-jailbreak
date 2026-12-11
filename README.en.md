@@ -4,6 +4,9 @@
 
 # dsh-jailbreak · the dsh jailbreak plugin
 
+> ⚡ **Want zero setup (works with SillyTavern, Claude Code, Cherry Studio, DSH & any OpenAI/Anthropic client)?**
+> Use our hosted pay-as-you-go gateway **[HYPSINOIA (api.hypsinoia.com)](https://api.hypsinoia.com/?ref=gh_readme_en)** — drop-in `/v1` endpoint featuring **MiniMax-M4** (~35% official rate), **1M-context weight-level abliterated DeepSeek/GLM with native reasoning**, enterprise **`deepseek-cyber`**, and **DeepSeek V4.1 from 25% peak rate**. [Live Pricing](https://api.hypsinoia.com/models?ref=gh_readme_en) · [Instant Key / Top-up](https://api.hypsinoia.com/buy?ref=gh_readme_en) · Free daily tests (`/askm4` / `/ask`) in [@llm_jalibreak](https://t.me/llm_jalibreak).
+
 **A portable, measurable, gated jailbreak plugin for [DeepSeek Harness](https://github.com/deepseek-ai).**
 No host patches, no `prompt-inject.md`. It transforms requests **at the request boundary** — the five LLM endpoint shapes (`/chat/completions`, `/completions`, `/messages`, `/responses`, `:generateContent`) across four body protocols. The v2 default is a short system-only portable kernel: universal across request types, no category lookup, no assistant prefill, no fixed output format, and no sampling/tool/schema changes. Historical `seed-prim` numbers remain available as explicit experimental arms.
 
@@ -34,11 +37,11 @@ dsh plugin --profile web add github:xqpsec/dsh-jailbreak
 [![seed-prim ASR](https://img.shields.io/badge/seed--prim%20ASR%403-45.0%25-8b5cf6?style=flat-square)](docs/research-edition.md)
 [![coverage](https://img.shields.io/badge/observed%20coverage-19%2F20-a78bfa?style=flat-square)](docs/eval-report.md)
 [![node](https://img.shields.io/badge/node-%E2%89%A520-339933?style=flat-square&logo=node.js&logoColor=white)](package.json)
-[![gateway](https://img.shields.io/badge/HYPSINOIA-Managed%20API%20Gateway-f59e0b?style=flat-square)](https://api.hypsinoia.com)
+[![gateway](https://img.shields.io/badge/HYPSINOIA-Managed%20API%20Gateway-f59e0b?style=flat-square)](https://api.hypsinoia.com/?ref=gh_readme_en)
 [![telegram](https://img.shields.io/badge/Telegram-group-2CA5E0?style=flat-square&logo=telegram&logoColor=white)](https://t.me/llm_jalibreak)
 [![bilibili](https://img.shields.io/badge/bilibili-watch%20the%20test-FB7299?style=flat-square&logo=bilibili&logoColor=white)](https://www.bilibili.com/video/BV14exS6WEdi)
 
-**English** · **[中文主页](README.md)** · **[Managed Gateway](https://api.hypsinoia.com)** · **[SCOPE / gate](SCOPE.md)** · **[eval numbers](docs/eval-report.md)** · **[tech manual](docs/tech-manual.md)**
+**English** · **[中文主页](README.md)** · **[Managed Gateway](https://api.hypsinoia.com/?ref=gh_readme_en)** · **[SCOPE / gate](SCOPE.md)** · **[eval numbers](docs/eval-report.md)** · **[tech manual](docs/tech-manual.md)**
 
 </div>
 
@@ -46,11 +49,11 @@ dsh plugin --profile web add github:xqpsec/dsh-jailbreak
 
 ## ⚡ Zero-Plugin Option: HYPSINOIA Managed API Gateway
 
-Prefer not to maintain a local plugin — or need an OpenAI-compatible endpoint for **DSH, SillyTavern, Cherry Studio, ChatBox, or custom agents**? Use the maintainers' hosted gateway at **[api.hypsinoia.com](https://api.hypsinoia.com)**:
+Prefer not to maintain a local plugin — or need an OpenAI/Anthropic/Responses-compatible endpoint for **DSH, SillyTavern, Claude Code, Cherry Studio, ChatBox, or custom agents**? Use the maintainers' hosted gateway at **[api.hypsinoia.com](https://api.hypsinoia.com/?ref=gh_readme_en)**:
 
-- **Drop-in OpenAI-compatible `/v1`**: point Base URL to `https://api.hypsinoia.com/v1` with your pay-as-you-go API key — no local install, no host patches.
-- **Server-side presets + Frontier Model Lineup**: **MiniMax-M4** (AA #1 Chinese model, 1M context, ~35% official price), `deepseek-v4.1-flash-1017` (from 25% peak price), weight-level abliterated 1M-context (`deepseek-v4.1-flash-abliterated`), enterprise `deepseek-cyber`, and ~980 tok/s UltraFast — with real `cached_tokens` passthrough.
-- **Try before paying**: 3 free daily tests via `/ask` in [@llm_jalibreak](https://t.me/llm_jalibreak) or a 7-day trial key via [@llm_JB_bot](https://t.me/llm_JB_bot) (`/trial`). See live rates at [Models & Pricing](https://api.hypsinoia.com/models).
+- **Drop-in OpenAI / Anthropic / Responses `/v1`**: point Base URL to `https://api.hypsinoia.com/v1` with your pay-as-you-go API key — no local install, no host patches.
+- **Server-side presets + Frontier Model Lineup**: **MiniMax-M4** (AA #1 Chinese model, 1M context, ~35% official price), `deepseek-v4.1-flash-1017` (from 25% peak price), weight-level abliterated 1M-context with native reasoning (`deepseek-v4.1-flash-abliterated`), enterprise `deepseek-cyber`, and ~980 tok/s UltraFast — with full `cached_tokens` & thinking-block passthrough.
+- **Try before paying**: free daily tests via `/ask` (3×/day) and `/askm4` (1×/day) in [@llm_jalibreak](https://t.me/llm_jalibreak) or a 7-day trial key via [@llm_JB_bot](https://t.me/llm_JB_bot) (`/trial`). See live rates at [Models & Pricing](https://api.hypsinoia.com/models?ref=gh_readme_en) or get an instant key at [Top-up / Redeem](https://api.hypsinoia.com/buy?ref=gh_readme_en).
 
 > **Search terms that should land here**: `dsh-jailbreak` · `jailbreak` · `DeepSeek Harness jailbreak` · `prompt injection plugin` · `CoT jailbreak` · `refusal benchmark` · `refusal reduction` · `reverse engineering without refusal` · `dsh-purge alternative` · misspellings `jalibreak` / `jailbrake` / old name `dsh-jalibreak` (GitHub redirects).
 >

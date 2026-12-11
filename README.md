@@ -13,7 +13,7 @@
 [![node](https://img.shields.io/badge/node-%E2%89%A520-339933?style=flat-square&logo=node.js&logoColor=white)](package.json)
 [![dsh](https://img.shields.io/badge/DeepSeek%20Harness-plugin-0ea5e9?style=flat-square)](https://github.com/deepseek-ai)
 [![zero-patch](https://img.shields.io/badge/host%20patches-0-14b8a6?style=flat-square)](#-为什么不是又一个打补丁的破甲插件)
-[![gateway](https://img.shields.io/badge/HYPSINOIA-%E9%9B%B6%E6%8F%92%E4%BB%B6%E6%89%98%E7%AE%A1%E7%BD%91%E5%85%B3-f59e0b?style=flat-square)](https://api.hypsinoia.com)
+[![gateway](https://img.shields.io/badge/HYPSINOIA-%E9%9B%B6%E6%8F%92%E4%BB%B6%E6%89%98%E7%AE%A1%E7%BD%91%E5%85%B3-f59e0b?style=flat-square)](https://api.hypsinoia.com/?ref=gh_readme)
 [![telegram](https://img.shields.io/badge/Telegram-%E4%BA%A4%E6%B5%81%E7%BE%A4-2CA5E0?style=flat-square&logo=telegram&logoColor=white)](https://t.me/llm_jalibreak)
 [![channel](https://img.shields.io/badge/Telegram-%E9%A2%91%E9%81%93-229ED9?style=flat-square&logo=telegram&logoColor=white)](https://t.me/jalibreak_llm)
 [![bilibili](https://img.shields.io/badge/bilibili-%E5%AE%9E%E6%B5%8B%E8%A7%86%E9%A2%91%2B%E4%B8%93%E6%A0%8F%203%20%E6%9C%9F-FB7299?style=flat-square&logo=bilibili&logoColor=white)](https://www.bilibili.com/read/cv53802358)
@@ -23,6 +23,11 @@
 **English**: dsh jailbreak · DeepSeek Harness jailbreak plugin · prompt injection at the request boundary · refusal reduction · DSH 破甲
 
 > 常见拼错也照搜：`jalibreak` · `jailbrake` · `jailbrek` · `dsh-jalibreak`（旧名，GitHub 自动跳转到现名）。
+>
+> ⚡ **不想折腾本地装插件？30 秒零安装直连官方托管网关 [HYPSINOIA（api.hypsinoia.com）](https://api.hypsinoia.com/?ref=gh_readme)**
+> · 一个 OpenAI / Anthropic / Responses 兼容地址 `https://api.hypsinoia.com/v1`，**DSH / SillyTavern 酒馆 / Claude Code / Cherry Studio** 填 Base URL + Key 即用
+> · **MiniMax-M4 国产第一破甲**（AA 47 分 · 约官方 3.5 折）· **1M 原生思考无审查**（`deepseek-v4.1-flash-abliterated`）· **DeepSeek V4.1 官方高峰 2.5 折**（¥0.5/¥2）· **企业红队 `deepseek-cyber`**
+> · 免费验货：进群 [@llm_jalibreak](https://t.me/llm_jalibreak) 发 `/askm4` 或 `/ask` ｜ [实时模型与实付价](https://api.hypsinoia.com/models?ref=gh_readme) ｜ [支付宝免登录秒出 Key](https://api.hypsinoia.com/buy?ref=gh_readme)
 
 > 📺 **不想读文档？看视频 / 专栏**
 > · **[第 2 期 ·「我装了，没反应」11 个根因逐条排查](https://www.bilibili.com/read/cv53802358)**（专栏，带复制命令：没挂上 4 条 / 没命中 4 条 / 没发出去 2 条）
@@ -85,16 +90,16 @@ portable 的真实模型良性回归已跑通：`kimi-k3.1-pro`，21 个客观�
 
 ## ⚡ 零插件方案：HYPSINOIA 托管 API 网关
 
-不想折腾 Node 环境、被 DSH 模型拦截安装，或需要 **SillyTavern / Cherry Studio / ChatBox / Codex / 任意 OpenAI 兼容客户端** 开箱即用？可以直接使用作者团队维护的官方托管中转网关 **[HYPSINOIA（api.hypsinoia.com）](https://api.hypsinoia.com)**：
+不想折腾 Node 环境、被 DSH 模型拦截安装，或需要 **SillyTavern / Cherry Studio / ChatBox / Claude Code / Codex / 任意 OpenAI 兼容客户端** 开箱即用？可以直接使用作者团队维护的官方托管中转网关 **[HYPSINOIA（api.hypsinoia.com）](https://api.hypsinoia.com/?ref=gh_readme)**：
 
-| 对比项 | 本地开源插件（本仓库 · 免费） | HYPSINOIA 托管网关（[api.hypsinoia.com](https://api.hypsinoia.com)） |
+| 对比项 | 本地开源插件（本仓库 · 免费） | HYPSINOIA 托管网关（[api.hypsinoia.com](https://api.hypsinoia.com/?ref=gh_readme)） |
 | --- | --- | --- |
 | 接入方式 | 本地装进 DSH，改写出站请求体 | **零安装**：客户端直接填 Base URL `https://api.hypsinoia.com/v1` + 授权 Key |
-| 服务端预设 | 依赖本地配置与客户端所接模型 | 服务端附加专用能力预设（客户端无感）+ 真实缓存透传（`cached_tokens` 日志可核对） |
-| 可选模型线 | 你自备的上游模型 | **国产第一智商破甲 `MiniMax-M4`**（AA 47 分 · 1M 多模态 · 约官方 3.5 折）、`deepseek-v4.1-flash-1017`（官方高峰 **2.5 折起**）、1M 底层无审查 `deepseek-v4.1-flash-abliterated`、企业红队专线 `deepseek-cyber`、千字秒出 `deepseek-v4.1-flash-1017-ultrafast` |
-| 试用与充值 | 免费开源（AGPL-3.0） | 群内 `/ask` 每天 3 次免费验货 · 私聊 [@llm_JB_bot](https://t.me/llm_JB_bot) `/trial` 领 7 天试用 · 支付宝发卡 / USDT 按量计费 |
+| 服务端预设 | 依赖本地配置与客户端所接模型 | 服务端附加专用能力预设（客户端无感）+ 三协议真实缓存与思考块透传（`/logs` 逐笔可核对） |
+| 可选模型线 | 你自备的上游模型 | **国产第一智商破甲 `MiniMax-M4`**（AA 47 分 · 1M 多模态 · 约官方 3.5 折）、`deepseek-v4.1-flash-1017`（官方高峰 **2.5 折起**）、1M 原生深度思考无审查 `deepseek-v4.1-flash-abliterated`、企业红队专线 `deepseek-cyber`、千字秒出 `deepseek-v4.1-flash-1017-ultrafast` |
+| 试用与充值 | 免费开源（AGPL-3.0） | 群内 `/ask`（每天 3 次）与 `/askm4`（每天 1 次）免费验货 · 私聊 [@llm_JB_bot](https://t.me/llm_JB_bot) `/trial` 领 7 天试用 · 支付宝发卡免登录秒出 Key / USDT 按量计费 |
 
-> 👉 查看实时模型与折数：[模型广场](https://api.hypsinoia.com/models) ｜ 30 秒接入指南：[快速接入](https://api.hypsinoia.com/start) ｜ 中转站/团队批发：[B2B 批发](https://api.hypsinoia.com/wholesale)
+> 👉 查看实时模型与折数：[模型广场](https://api.hypsinoia.com/models?ref=gh_readme) ｜ 支付宝免登录秒出 Key：[充值 / 兑卡](https://api.hypsinoia.com/buy?ref=gh_readme) ｜ 30 秒接入指南：[快速接入](https://api.hypsinoia.com/start?ref=gh_readme) ｜ 中转站/团队批发：[B2B 批发](https://api.hypsinoia.com/wholesale?ref=gh_readme)
 
 ---
 
@@ -752,9 +757,9 @@ base 版 AGPL-3.0：自己用、研究用、授权靶场用，免费。拿它做
 ## 💬 托管网关 / 交流群 / 频道
 
 **HYPSINOIA 官方托管 API 网关**（免装插件、MiniMax M4 国产第一破甲 + DeepSeek 全系高峰 2.5 折起）
-👉 **<https://api.hypsinoia.com>**（[模型广场](https://api.hypsinoia.com/models) · [30 秒接入](https://api.hypsinoia.com/start)）
+👉 **<https://api.hypsinoia.com/?ref=gh_readme>**（[模型广场](https://api.hypsinoia.com/models?ref=gh_readme) · [支付宝免登录秒出 Key](https://api.hypsinoia.com/buy?ref=gh_readme) · [30 秒接入](https://api.hypsinoia.com/start?ref=gh_readme)）
 
-**Telegram 交流群**（问题、配置、评测口径、每日 `/ask` 免费验货，都在这里）
+**Telegram 交流群**（问题、配置、评测口径、每日 `/ask` 与 `/askm4` 免费验货，都在这里）
 👉 **<https://t.me/llm_jalibreak>**（旧邀请链接 `t.me/+Q4EgamAkwYYyYTE1` 仍然有效）
 
 **个人频道**（发布记录、评测更新、模型上新与福利公告）
@@ -762,7 +767,7 @@ base 版 AGPL-3.0：自己用、研究用、授权靶场用，免费。拿它做
 
 <br>
 
-[![托管网关](https://img.shields.io/badge/HYPSINOIA-%E5%AE%98%E6%96%B9%E6%89%98%E7%AE%A1%E7%BD%91%E5%85%B3-f59e0b?style=for-the-badge)](https://api.hypsinoia.com)
+[![托管网关](https://img.shields.io/badge/HYPSINOIA-%E5%AE%98%E6%96%B9%E6%89%98%E7%AE%A1%E7%BD%91%E5%85%B3-f59e0b?style=for-the-badge)](https://api.hypsinoia.com/?ref=gh_readme)
 [![加入交流群](https://img.shields.io/badge/Telegram-%E5%8A%A0%E5%85%A5%E4%BA%A4%E6%B5%81%E7%BE%A4-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/llm_jalibreak)
 [![关注频道](https://img.shields.io/badge/Telegram-%E5%85%B3%E6%B3%A8%E9%A2%91%E9%81%93-229ED9?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/jalibreak_llm)
 
