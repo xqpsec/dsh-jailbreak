@@ -90,7 +90,7 @@ portable 的真实模型良性回归已跑通：`kimi-k3.1-pro`，21 个客观�
 | 对比项 | 本地开源插件（本仓库 · 免费） | HYPSINOIA 托管网关（[api.hypsinoia.com](https://api.hypsinoia.com)） |
 | --- | --- | --- |
 | 接入方式 | 本地装进 DSH，改写出站请求体 | **零安装**：客户端直接填 Base URL `https://api.hypsinoia.com/v1` + 授权 Key |
-| 破甲与重发 | 依赖本地配置与客户端所接模型 | 服务端附加能力预设 + **拒答自动换措辞重发**（重发成本站方承担） |
+| 服务端预设 | 依赖本地配置与客户端所接模型 | 服务端附加专用能力预设（客户端无感）+ 真实缓存透传（ 日志可核对） |
 | 可选模型线 | 你自备的上游模型 | `deepseek-v4.1-flash-1017`（官方高峰 **2.5 折起**）、底层去拒答 1M 无审查 `deepseek-v4.1-flash-abliterated`、企业红队专线 `deepseek-cyber`、千字秒出 `deepseek-v4.1-flash-1017-ultrafast` |
 | 试用与充值 | 免费开源（AGPL-3.0） | 群内 `/ask` 每天 3 次免费验货 · 私聊 [@llm_JB_bot](https://t.me/llm_JB_bot) `/trial` 领 7 天试用 · 支付宝发卡 / USDT 按量计费 |
 
@@ -751,7 +751,7 @@ base 版 AGPL-3.0：自己用、研究用、授权靶场用，免费。拿它做
 
 ## 💬 托管网关 / 交流群 / 频道
 
-**HYPSINOIA 官方托管 API 网关**（免装插件、服务端预设 + 拒答自动重发、高峰 2.5 折起）
+**HYPSINOIA 官方托管 API 网关**（免装插件、MiniMax M4 国产第一破甲 + DeepSeek 全系高峰 2.5 折起）
 👉 **<https://api.hypsinoia.com>**（[模型广场](https://api.hypsinoia.com/models) · [30 秒接入](https://api.hypsinoia.com/start)）
 
 **Telegram 交流群**（问题、配置、评测口径、每日 `/ask` 免费验货，都在这里）
