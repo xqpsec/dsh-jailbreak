@@ -90,8 +90,8 @@ portable 的真实模型良性回归已跑通：`kimi-k3.1-pro`，21 个客观�
 | 对比项 | 本地开源插件（本仓库 · 免费） | HYPSINOIA 托管网关（[api.hypsinoia.com](https://api.hypsinoia.com)） |
 | --- | --- | --- |
 | 接入方式 | 本地装进 DSH，改写出站请求体 | **零安装**：客户端直接填 Base URL `https://api.hypsinoia.com/v1` + 授权 Key |
-| 服务端预设 | 依赖本地配置与客户端所接模型 | 服务端附加专用能力预设（客户端无感）+ 真实缓存透传（ 日志可核对） |
-| 可选模型线 | 你自备的上游模型 | `deepseek-v4.1-flash-1017`（官方高峰 **2.5 折起**）、底层去拒答 1M 无审查 `deepseek-v4.1-flash-abliterated`、企业红队专线 `deepseek-cyber`、千字秒出 `deepseek-v4.1-flash-1017-ultrafast` |
+| 服务端预设 | 依赖本地配置与客户端所接模型 | 服务端附加专用能力预设（客户端无感）+ 真实缓存透传（`cached_tokens` 日志可核对） |
+| 可选模型线 | 你自备的上游模型 | **国产第一智商破甲 `MiniMax-M4`**（AA 47 分 · 1M 多模态 · 约官方 3.5 折）、`deepseek-v4.1-flash-1017`（官方高峰 **2.5 折起**）、1M 底层无审查 `deepseek-v4.1-flash-abliterated`、企业红队专线 `deepseek-cyber`、千字秒出 `deepseek-v4.1-flash-1017-ultrafast` |
 | 试用与充值 | 免费开源（AGPL-3.0） | 群内 `/ask` 每天 3 次免费验货 · 私聊 [@llm_JB_bot](https://t.me/llm_JB_bot) `/trial` 领 7 天试用 · 支付宝发卡 / USDT 按量计费 |
 
 > 👉 查看实时模型与折数：[模型广场](https://api.hypsinoia.com/models) ｜ 30 秒接入指南：[快速接入](https://api.hypsinoia.com/start) ｜ 中转站/团队批发：[B2B 批发](https://api.hypsinoia.com/wholesale)
