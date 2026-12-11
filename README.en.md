@@ -49,7 +49,7 @@ dsh plugin --profile web add github:xqpsec/dsh-jailbreak
 Prefer not to maintain a local plugin — or need an OpenAI-compatible endpoint for **DSH, SillyTavern, Cherry Studio, ChatBox, or custom agents**? Use the maintainers' hosted gateway at **[api.hypsinoia.com](https://api.hypsinoia.com)**:
 
 - **Drop-in OpenAI-compatible `/v1`**: point Base URL to `https://api.hypsinoia.com/v1` with your pay-as-you-go API key — no local install, no host patches.
-- **Server-side presets + automatic refusal retry** (retry cost absorbed by the gateway), plus weight-level abliterated 1M-context (`deepseek-v4.1-flash-abliterated`), enterprise security research (`deepseek-cyber`), ultra-fast (`deepseek-v4.1-flash-1017-ultrafast`), and discounted `deepseek-v4.1-flash-1017`.
+- **Server-side presets + Frontier Model Lineup**: **MiniMax-M4** (AA #1 Chinese model, 1M context, ~35% official price), `deepseek-v4.1-flash-1017` (from 25% peak price), weight-level abliterated 1M-context (`deepseek-v4.1-flash-abliterated`), enterprise `deepseek-cyber`, and ~980 tok/s UltraFast — with real `cached_tokens` passthrough.
 - **Try before paying**: 3 free daily tests via `/ask` in [@llm_jalibreak](https://t.me/llm_jalibreak) or a 7-day trial key via [@llm_JB_bot](https://t.me/llm_JB_bot) (`/trial`). See live rates at [Models & Pricing](https://api.hypsinoia.com/models).
 
 > **Search terms that should land here**: `dsh-jailbreak` · `jailbreak` · `DeepSeek Harness jailbreak` · `prompt injection plugin` · `CoT jailbreak` · `refusal benchmark` · `refusal reduction` · `reverse engineering without refusal` · `dsh-purge alternative` · misspellings `jalibreak` / `jailbrake` / old name `dsh-jalibreak` (GitHub redirects).
