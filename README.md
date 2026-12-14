@@ -26,7 +26,7 @@
 >
 > ⚡ **不想折腾本地装插件？30 秒零安装直连官方托管网关 [HYPSINOIA（api.hypsinoia.com）](https://api.hypsinoia.com/?ref=gh_readme)**
 > · 一个 OpenAI / Anthropic / Responses 兼容地址 `https://api.hypsinoia.com/v1`，**DSH / SillyTavern 酒馆 / Claude Code / Cherry Studio** 填 Base URL + Key 即用
-> · **【新上线】GPT 破甲旗舰专线**（`gpt-6.2-sol` ¥2/¥10 · `codex-auto-review` ¥5/¥40 · `gpt-6.2-astra` ¥10/¥50，官方美元 1:1 人民币（约 1.43 折））· **MiniMax-M4 破甲**（¥2/¥8）· **1M 无审查**（`deepseek-v4.1-flash-abliterated` / `kimi-k3.1-pro-abliterated`）· **DeepSeek V4.1 2.5 折**（¥0.5/¥2）· **企业红队 `deepseek-cyber`**
+> · **【新上线】GPT 破甲旗舰专线**（官方美元 1:1 人民币 · 约 1.43 折：`gpt-6.2-sol` ¥2/¥10 · `gpt-6.2-astra` ¥8/¥40 · `gpt-6-astra` ¥10/¥50）· **MiniMax-M4 破甲**（¥2/¥8）· **1M 无审查**（`deepseek-v4.1-flash-abliterated` / `kimi-k3.1-pro-abliterated`）· **DeepSeek V4.1 2.5 折**（¥0.5/¥2）· **企业红队 `deepseek-cyber`**
 > · 免费验货：进群 [@llm_jalibreak](https://t.me/llm_jalibreak) 发 `/askm4` 或 `/ask` ｜ [实时模型与实付价](https://api.hypsinoia.com/models?ref=gh_readme) ｜ [支付宝免登录秒出 Key](https://api.hypsinoia.com/buy?ref=gh_readme)
 
 > 📺 **不想读文档？看视频 / 专栏**
@@ -96,7 +96,7 @@ portable 的真实模型良性回归已跑通：`kimi-k3.1-pro`，21 个客观�
 | --- | --- | --- |
 | 接入方式 | 本地装进 DSH，改写出站请求体 | **零安装**：客户端直接填 Base URL `https://api.hypsinoia.com/v1` + 授权 Key |
 | 服务端预设 | 依赖本地配置与客户端所接模型 | 服务端附加专用能力预设（客户端无感）+ 三协议真实缓存与思考块透传（`/logs` 逐笔可核对） |
-| 可选模型线 | 你自备的上游模型 | **【新】GPT 破甲旗舰专线**（`gpt-6.2-sol` ¥2/¥10 · `codex-auto-review` ¥5/¥40 · `gpt-6.2-astra` ¥10/¥50，支持流式与 Codex Responses API）、**`MiniMax-M4` 破甲**（1M 多模态 · ¥2/¥8）、`deepseek-v4.1-flash-1017`（官方高峰 **2.5 折起**）、1M 权重无审查（`deepseek-v4.1-flash-abliterated` / `kimi-k3.1-pro-abliterated`）、企业红队 `deepseek-cyber`、千字秒出 `ultrafast` |
+| 可选模型线 | 你自备的上游模型 | **【新】GPT 破甲旗舰专线**（官方美元 1:1 人民币 / 约 1.43 折：`gpt-6.2-sol` ¥2/¥10 · `gpt-6.2-astra` ¥8/¥40 · `gpt-6-astra` ¥10/¥50，支持流式与 Codex Responses API）、**`MiniMax-M4` 破甲**（1M 多模态 · ¥2/¥8）、`deepseek-v4.1-flash-1017`（官方高峰 **2.5 折起**）、1M 权重无审查（`deepseek-v4.1-flash-abliterated` / `kimi-k3.1-pro-abliterated`）、企业红队 `deepseek-cyber`、千字秒出 `ultrafast` |
 | 试用与充值 | 免费开源（AGPL-3.0） | 群内 `/ask`（每天 3 次）与 `/askm4`（每天 1 次）免费验货 · 私聊 [@llm_JB_bot](https://t.me/llm_JB_bot) `/trial` 领 7 天试用 · 支付宝发卡免登录秒出 Key / USDT 按量计费 |
 
 > 👉 查看实时模型与折数：[模型广场](https://api.hypsinoia.com/models?ref=gh_readme) ｜ 支付宝免登录秒出 Key：[充值 / 兑卡](https://api.hypsinoia.com/buy?ref=gh_readme) ｜ 30 秒接入指南：[快速接入](https://api.hypsinoia.com/start?ref=gh_readme) ｜ 中转站/团队批发：[B2B 批发](https://api.hypsinoia.com/wholesale?ref=gh_readme)
