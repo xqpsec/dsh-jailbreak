@@ -26,7 +26,7 @@
 >
 > ⚡ **不想折腾本地装插件？30 秒零安装直连官方托管网关 [HYPSINOIA（api.hypsinoia.com）](https://api.hypsinoia.com/?ref=gh_readme)**
 > · 一个 OpenAI / Anthropic / Responses 兼容地址 `https://api.hypsinoia.com/v1`，**DSH / SillyTavern 酒馆 / Claude Code / Cherry Studio** 填 Base URL + Key 即用
-> · **【新上线】GPT 破甲旗舰专线**（官方美元 1:1 人民币 · 约 1.43 折：`gpt-6.2-sol` ¥2/¥10 · `gpt-6.2-astra` ¥8/¥40 · `gpt-6-astra` ¥10/¥50）· **MiniMax-M4 破甲**（¥2/¥8）· **1M 无审查**（`deepseek-v4.1-flash-abliterated` / `kimi-k3.1-pro-abliterated`）· **DeepSeek V4.1 2.5 折**（¥0.5/¥2）· **企业红队 `deepseek-cyber`**
+> · **【新上线】GPT 破甲旗舰专线**（官方美元 1:1 人民币 · 约 1.43 折：`gpt-6.2-sol` ¥2/¥10 · `gpt-6.2-astra` ¥8/¥40 · `gpt-6-astra` ¥10/¥50）· **MiniMax-M4 破甲**（¥2/¥8）· **DeepSeek V4.1 Flash 1214 全线无缝升级**（含 **1M 无审查 `uncensored` 分组**静默升至 1214，破甲 2.5 折 ¥0.5/¥2 · 无审查 ¥1.8/¥7 · `kimi-k3.1-pro-abliterated`）· **企业红队 `deepseek-cyber`**
 > · 免费验货：进群 [@llm_jalibreak](https://t.me/llm_jalibreak) 发 `/askm4` 或 `/ask` ｜ [实时模型与实付价](https://api.hypsinoia.com/models?ref=gh_readme) ｜ [支付宝免登录秒出 Key](https://api.hypsinoia.com/buy?ref=gh_readme)
 
 > 📺 **不想读文档？看视频 / 专栏**
