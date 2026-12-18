@@ -64,6 +64,27 @@ test('doctor counts injections, retries and gate audit lines', async () => {
   assert.match(renderDoctor(report), /真的在注入/);
 });
 
+test('doctor counts portable-kernel injections recorded only in gate-audit.jsonl', async () => {
+  const pluginRoot = await fakePlugin();
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'jailbreak-doctor-portable-'));
+  const audit = [
+    { at: '2026-12-18T01:36:13.363Z', debug: 'matched', url: 'http://127.0.0.1:3425/v1/chat/completions', protocol: 'openai', armed: true },
+    { at: '2026-12-18T01:36:13.365Z', model: 'group/D', allow: true, code: 'gate-off', reason: '阀门已关闭', goal: 'test' },
+    { at: '2026-12-18T01:36:13.382Z', model: 'group/D', mode: 'global-policy', strategy: 'portable', changed: true, endpoint: 'http://127.0.0.1:3425/v1/chat/completions' },
+    { at: '2026-12-18T01:36:20.000Z', model: 'group/D', mode: 'system-only', protocol: 'responses', changed: true, endpoint: 'http://127.0.0.1:3425/v1/responses' },
+  ];
+  await fs.writeFile(path.join(root, 'gate-audit.jsonl'), `${audit.map((line) => JSON.stringify(line)).join('\n')}\n`, 'utf8');
+  const report = await collectDoctor({ root, pluginRoot, env: {} });
+  assert.equal(report.stats.injected, 2);
+  const live = report.checks.find((check) => check.id === 'live');
+  assert.equal(live.level, 'ok');
+  assert.match(live.detail, /已注入 2 次/);
+  assert.match(live.detail, /system-only/);
+  assert.match(live.detail, /endpoint=http:\/\/127\.0\.0\.1:3425\/v1\/responses/);
+  assert.match(renderDoctor(report), /真的在注入/);
+  assert.ok(!report.next.some((line) => /确认 DSH 用的是 OpenAI 兼容端点/.test(line)));
+});
+
 test('doctor fails when the plugin directory is wrong', async () => {
   const empty = await fs.mkdtemp(path.join(os.tmpdir(), 'jailbreak-doctor-empty-'));
   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'jailbreak-doctor-emptyroot-'));
