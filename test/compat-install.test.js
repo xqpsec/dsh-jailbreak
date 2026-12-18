@@ -39,7 +39,8 @@ test('install 写 dependencies + bundles + 可解析链接，verify 通过', asy
   assert.ok(pkg.dsh.profile.bundles.includes('@deepseek-ai/dsh-base'), '原有 bundle 不能被挤掉');
 
   const real = await fs.realpath(path.join(dir, 'node_modules', '@xqpsec', 'dsh-jailbreak'));
-  assert.equal(path.resolve(real).toLowerCase(), path.resolve(pluginRoot).toLowerCase());
+  const expected = await fs.realpath(pluginRoot);
+  assert.equal(path.resolve(real).toLowerCase(), path.resolve(expected).toLowerCase());
 
   const report = await verifyProfile({ name: 'web', pluginRoot, env });
   assert.equal(report.ok, true, report.problems.join('; '));
@@ -52,6 +53,8 @@ test('install 幂等：重复执行不重复 push', async () => {
   const second = await installIntoProfile({ name: 'web', pluginRoot, env });
   const pkg = JSON.parse(await fs.readFile(path.join(second.dir, 'package.json'), 'utf8'));
   assert.equal(pkg.dsh.profile.bundles.filter((b) => b === PACKAGE_NAME).length, 1);
+  assert.equal(second.ok, true);
+  assert.equal(second.link?.action, 'kept');
 });
 
 test('profile 没有 bundles 字段时也能建出数组', async () => {
