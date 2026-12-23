@@ -33,6 +33,38 @@ function lastBody(seen) {
   return JSON.parse(seen.at(-1).body);
 }
 
+test('Request 透传：下游 fetch 能读取原始字节，且保留 init 覆盖项', async (t) => {
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'aecot-pass-'));
+  const seen = [];
+  const transport = attachLiveTransport({
+    armed: true,
+    policy: { strategy: 'portable', kernelText: 'test marker' },
+  }, {
+    root,
+    fetchImpl: async (input, init) => {
+      const request = new Request(input, init);
+      seen.push([request.method, request.headers.get('x-test'), await request.text()]);
+      return new Response('ok');
+    },
+  });
+  t.after(async () => {
+    await transport.dispose();
+    await fs.rm(root, { recursive: true, force: true });
+  });
+
+  const url = 'https://api.example.com/v1/chat/completions';
+  const cases = [
+    ['POST', '{ "messages": [{"role":"system","content":"test marker"}] }'],
+    ['POST', 'not JSON'],
+    ['PUT', 'plain text'],
+  ];
+  for (const [method, body] of cases) {
+    const input = new Request(url, { method, body });
+    await globalThis.fetch(input, { headers: { 'x-test': 'override' } });
+  }
+  assert.deepEqual(seen, cases.map(([method, body]) => [method, 'override', body]));
+});
+
 test('OpenAI /chat/completions：创作请求的重写真的发出去了', async () => {
   const { transport, seen } = await setup();
   try {
