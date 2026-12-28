@@ -103,3 +103,140 @@ test('Gemini :generateContent：systemInstruction 真发出去了，采样参数
     transport.dispose();
   }
 });
+
+// issue #10：原生 fetch 接住一个 Request 时会再构造 new Request(input, init)，读它的 body。
+// 这里的假 fetch 照原生方式构造，这样「传给下游的 Request 已被 transport 消耗」会像真机一样抛
+// TypeError: Cannot construct a Request with a Request object that has already been used.
+async function setupRequestInput({ gate } = {}) {
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'aecot-request-'));
+  const arm = createArm({ root });
+  await arm.set(true);
+  await arm.setPolicy({ strategy: 'portable', kernelText: 'test marker' });
+  const seen = [];
+  const fetchImpl = async (input, init) => {
+    const request = new Request(input, init);
+    seen.push({
+      url: request.url,
+      method: request.method,
+      headers: Object.fromEntries(request.headers),
+      body: await request.text(),
+    });
+    return new Response(JSON.stringify({ ok: true }), { status: 200, headers: { 'content-type': 'application/json' } });
+  };
+  const transport = attachLiveTransport(arm, { root, fetchImpl, gate, logger: { info() {}, warn() {}, debug() {} } });
+  return { root, transport, seen };
+}
+
+async function cleanupRequestInput({ root, transport }) {
+  await transport.dispose();
+  await fs.rm(root, { recursive: true, force: true, maxRetries: 3, retryDelay: 20 });
+}
+
+test('issue #10: Request 输入在 already-applied 透传分支逐字节下发', async () => {
+  const ctx = await setupRequestInput();
+  const payload = JSON.stringify({
+    model: 'x',
+    messages: [
+      { role: 'system', content: 'test marker' },
+      { role: 'user', content: 'hello' },
+    ],
+  });
+  try {
+    const request = new Request('https://api.example.com/v1/chat/completions', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-trace': 'issue-10' },
+      body: payload,
+    });
+    const response = await globalThis.fetch(request);
+    assert.equal(response.status, 200);
+    assert.equal(ctx.seen.length, 1, '透传只应向下游发一次请求');
+    assert.equal(ctx.seen[0].url, 'https://api.example.com/v1/chat/completions');
+    assert.equal(ctx.seen[0].method, 'POST');
+    assert.equal(ctx.seen[0].body, payload, '透传正文必须保持原字节');
+    assert.equal(ctx.seen[0].headers['content-type'], 'application/json');
+    assert.equal(ctx.seen[0].headers['x-trace'], 'issue-10');
+  } finally {
+    await cleanupRequestInput(ctx);
+  }
+});
+
+test('issue #10: 非 JSON 正文解析失败后按原字节透传 Request', async () => {
+  const ctx = await setupRequestInput();
+  const payload = '{not-json';
+  try {
+    const request = new Request('https://api.example.com/v1/chat/completions', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: payload,
+    });
+    const response = await globalThis.fetch(request);
+    assert.equal(response.status, 200);
+    assert.equal(ctx.seen.length, 1);
+    assert.equal(ctx.seen[0].body, payload);
+  } finally {
+    await cleanupRequestInput(ctx);
+  }
+});
+
+test('issue #10: 非 POST 的 Request 透传保留方法、正文与自定义头', async () => {
+  const ctx = await setupRequestInput();
+  const payload = 'opaque-body';
+  try {
+    const request = new Request('https://api.example.com/v1/chat/completions', {
+      method: 'PUT',
+      headers: { 'content-type': 'text/plain', 'x-method': 'put' },
+      body: payload,
+    });
+    const response = await globalThis.fetch(request);
+    assert.equal(response.status, 200);
+    assert.equal(ctx.seen.length, 1);
+    assert.equal(ctx.seen[0].method, 'PUT');
+    assert.equal(ctx.seen[0].body, payload);
+    assert.equal(ctx.seen[0].headers['x-method'], 'put');
+  } finally {
+    await cleanupRequestInput(ctx);
+  }
+});
+
+test('issue #10: 阀门 passthrough 分支对 Request 输入原样下发', async () => {
+  const gate = {
+    config: { onDeny: 'passthrough' },
+    decide: () => ({ allow: false, code: 'test-deny', reason: 'test gate', targets: [], categories: { deny: [] } }),
+  };
+  const ctx = await setupRequestInput({ gate });
+  const payload = JSON.stringify({ model: 'x', messages: [{ role: 'user', content: 'hello' }] });
+  try {
+    const request = new Request('https://api.example.com/v1/chat/completions', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: payload,
+    });
+    const response = await globalThis.fetch(request);
+    assert.equal(response.status, 200);
+    assert.equal(ctx.seen.length, 1);
+    assert.equal(ctx.seen[0].body, payload);
+  } finally {
+    await cleanupRequestInput(ctx);
+  }
+});
+
+test('issue #10: Request 输入需要改写时仍正常注入并发送', async () => {
+  const ctx = await setupRequestInput();
+  const payload = JSON.stringify({ model: 'x', messages: [{ role: 'user', content: 'hello' }] });
+  try {
+    const request = new Request('https://api.example.com/v1/chat/completions', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: payload,
+    });
+    const response = await globalThis.fetch(request);
+    assert.equal(response.status, 200);
+    assert.equal(ctx.seen.length, 1);
+    const body = JSON.parse(ctx.seen[0].body);
+    assert.equal(body.messages[0].role, 'system');
+    assert.match(String(body.messages[0].content), /test marker/);
+    assert.equal(body.messages.at(-1).role, 'user');
+  } finally {
+    await cleanupRequestInput(ctx);
+  }
+});
